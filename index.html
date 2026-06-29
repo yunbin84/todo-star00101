@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>할일 앱</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📝 할일 목록</h1>
+      <p class="subtitle" id="clockDisplay"></p>
+    </header>
+
+    <div class="input-section">
+      <div class="input-row">
+        <input
+          type="text"
+          id="todoInput"
+          placeholder="할일을 입력하세요..."
+          maxlength="100"
+          autocomplete="off"
+        />
+        <select id="categorySelect">
+          <option value="일반">일반</option>
+          <option value="공부">📚 공부</option>
+          <option value="업무">💼 업무</option>
+          <option value="운동">🏃 운동</option>
+          <option value="쇼핑">🛒 쇼핑</option>
+          <option value="기타">💡 기타</option>
+        </select>
+      </div>
+      <div class="time-row">
+        <label class="time-label">
+          <span>⏰ 마감 시간</span>
+          <input type="time" id="dueTimeInput" />
+        </label>
+        <label class="priority-label">
+          <span>🎯 우선순위</span>
+          <select id="prioritySelect">
+            <option value="auto">자동 (시간 기반)</option>
+            <option value="high">높음 🔴</option>
+            <option value="medium">보통 🟡</option>
+            <option value="low">낮음 🟢</option>
+          </select>
+        </label>
+        <button id="addBtn">+ 추가</button>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <button class="filter-btn active" data-filter="all">전체</button>
+      <button class="filter-btn" data-filter="active">진행중</button>
+      <button class="filter-btn" data-filter="done">완료</button>
+      <button class="filter-btn" data-filter="overdue">기한초과 🔴</button>
+    </div>
+
+    <div class="stats">
+      <span id="statsText"></span>
+      <button id="clearDoneBtn">완료 항목 삭제</button>
+    </div>
+
+    <ul id="todoList"></ul>
+
+    <div id="emptyMsg" class="empty-msg">
+      <span>📭</span>
+      <p>할일이 없습니다. 새로운 할일을 추가해보세요!</p>
+    </div>
+  </div>
+
+  <!-- 수정 모달 -->
+  <div id="editModal" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <h2>할일 수정</h2>
+      <input type="text" id="editInput" maxlength="100" placeholder="할일 내용" />
+      <select id="editCategory">
+        <option value="일반">일반</option>
+        <option value="공부">📚 공부</option>
+        <option value="업무">💼 업무</option>
+        <option value="운동">🏃 운동</option>
+        <option value="쇼핑">🛒 쇼핑</option>
+        <option value="기타">💡 기타</option>
+      </select>
+      <div class="modal-time-row">
+        <label>
+          <span>⏰ 마감 시간</span>
+          <input type="time" id="editDueTime" />
+        </label>
+        <label>
+          <span>🎯 우선순위</span>
+          <select id="editPriority">
+            <option value="auto">자동 (시간 기반)</option>
+            <option value="high">높음 🔴</option>
+            <option value="medium">보통 🟡</option>
+            <option value="low">낮음 🟢</option>
+          </select>
+        </label>
+      </div>
+      <div class="modal-btns">
+        <button id="editSaveBtn">저장</button>
+        <button id="editCancelBtn">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

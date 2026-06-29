@@ -1,0 +1,547 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.container {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  padding: 32px;
+  width: 100%;
+  max-width: 640px;
+  margin-top: 20px;
+  margin-bottom: 40px;
+}
+
+/* 헤더 */
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 2rem;
+  color: #2d2d2d;
+  font-weight: 700;
+}
+
+#clockDisplay {
+  color: #888;
+  margin-top: 6px;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+
+/* 입력 영역 */
+.input-section {
+  background: #f8f9ff;
+  border: 1.5px solid #e8eaf6;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+#todoInput {
+  flex: 1;
+  padding: 11px 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+  color: #333;
+  background: #fff;
+}
+
+#todoInput:focus {
+  border-color: #667eea;
+}
+
+#categorySelect,
+#editCategory {
+  padding: 11px 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  outline: none;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+#categorySelect:focus,
+#editCategory:focus {
+  border-color: #667eea;
+}
+
+.time-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.time-label,
+.priority-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.time-label span,
+.priority-label span {
+  padding-left: 2px;
+}
+
+#dueTimeInput,
+#editDueTime {
+  padding: 9px 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  width: 130px;
+}
+
+#dueTimeInput:focus,
+#editDueTime:focus {
+  border-color: #667eea;
+}
+
+#prioritySelect,
+#editPriority {
+  padding: 9px 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  outline: none;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  width: 150px;
+}
+
+#prioritySelect:focus,
+#editPriority:focus {
+  border-color: #667eea;
+}
+
+#addBtn {
+  padding: 9px 20px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  white-space: nowrap;
+  align-self: flex-end;
+  height: 38px;
+}
+
+#addBtn:hover { opacity: 0.88; }
+#addBtn:active { transform: scale(0.97); }
+
+/* 필터 */
+.filter-section {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  flex: 1;
+  min-width: 60px;
+  padding: 8px 6px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+.filter-btn:hover:not(.active) {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+/* 통계 */
+.stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+#clearDoneBtn {
+  background: none;
+  border: none;
+  color: #e57373;
+  font-size: 0.82rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+#clearDoneBtn:hover { background: #fdecea; }
+
+/* 우선순위 인디케이터 바 */
+.priority-bar {
+  width: 4px;
+  min-width: 4px;
+  border-radius: 4px;
+  align-self: stretch;
+}
+
+.p-critical .priority-bar { background: #e53935; }
+.p-high     .priority-bar { background: #ff7043; }
+.p-medium   .priority-bar { background: #fdd835; }
+.p-low      .priority-bar { background: #66bb6a; }
+.p-none     .priority-bar { background: #e0e0e0; }
+
+/* 할일 목록 */
+#todoList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px;
+  border-radius: 14px;
+  background: #f8f9ff;
+  border: 1.5px solid #ececec;
+  transition: box-shadow 0.2s, opacity 0.2s;
+  animation: slideIn 0.22s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.todo-item:hover {
+  box-shadow: 0 4px 16px rgba(102,126,234,0.13);
+}
+
+/* 긴급도별 배경 */
+.todo-item.p-critical {
+  background: #fff5f5;
+  border-color: #ffcdd2;
+}
+
+.todo-item.p-high {
+  background: #fff8f5;
+  border-color: #ffe0d4;
+}
+
+.todo-item.p-medium {
+  background: #fffde7;
+  border-color: #fff9c4;
+}
+
+.todo-item.p-low {
+  background: #f1f8e9;
+  border-color: #dcedc8;
+}
+
+.todo-item.done {
+  opacity: 0.5;
+  background: #f5f5f5 !important;
+  border-color: #e0e0e0 !important;
+}
+
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+/* 체크박스 */
+.todo-check {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  background: #fff;
+}
+
+.todo-check.checked {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-color: transparent;
+}
+
+.todo-check.checked::after {
+  content: '✓';
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 텍스트 */
+.todo-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-text {
+  font-size: 1rem;
+  color: #2d2d2d;
+  word-break: break-word;
+  font-weight: 500;
+}
+
+.todo-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  flex-wrap: wrap;
+}
+
+.todo-category {
+  font-size: 0.72rem;
+  background: #ede9fe;
+  color: #7c3aed;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.todo-due {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.due-critical { background: #ffcdd2; color: #c62828; }
+.due-high     { background: #ffe0b2; color: #e65100; }
+.due-medium   { background: #fff9c4; color: #f57f17; }
+.due-low      { background: #dcedc8; color: #33691e; }
+.due-done     { background: #e0e0e0; color: #757575; }
+.due-none     { background: #f3e5f5; color: #6a1b9a; }
+
+.todo-countdown {
+  font-size: 0.73rem;
+  color: #999;
+}
+
+.todo-countdown.urgent { color: #e53935; font-weight: 700; }
+
+/* 버튼들 */
+.todo-actions {
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.todo-item:hover .todo-actions { opacity: 1; }
+
+.btn-edit,
+.btn-delete {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-edit   { background: #e8f0fe; color: #3b5bdb; }
+.btn-edit:hover   { background: #c5d5fb; }
+.btn-delete { background: #fdecea; color: #e53935; }
+.btn-delete:hover { background: #fbbcbc; }
+
+/* 빈 상태 */
+.empty-msg {
+  text-align: center;
+  padding: 48px 0;
+  color: #bbb;
+}
+
+.empty-msg span {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.empty-msg p { font-size: 0.95rem; }
+
+/* 모달 */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  animation: popIn 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.93); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+.modal h2 {
+  font-size: 1.2rem;
+  color: #2d2d2d;
+  margin-bottom: 4px;
+}
+
+#editInput {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+  color: #333;
+}
+
+#editInput:focus { border-color: #667eea; }
+
+#editCategory {
+  width: 100%;
+}
+
+.modal-time-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.modal-time-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: #666;
+  font-weight: 500;
+  flex: 1;
+  min-width: 120px;
+}
+
+#editDueTime,
+#editPriority {
+  width: 100%;
+}
+
+.modal-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+#editSaveBtn,
+#editCancelBtn {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+#editSaveBtn {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+}
+
+#editSaveBtn:hover { opacity: 0.88; }
+
+#editCancelBtn {
+  background: #f0f0f0;
+  color: #555;
+}
+
+#editCancelBtn:hover { background: #e0e0e0; }
+
+/* 반응형 */
+@media (max-width: 500px) {
+  .container { padding: 18px 14px; }
+  .input-row { flex-wrap: wrap; }
+  #todoInput { width: 100%; flex: none; }
+  #categorySelect { flex: 1; }
+  header h1 { font-size: 1.6rem; }
+  .time-row { flex-direction: column; align-items: stretch; }
+  #dueTimeInput, #prioritySelect { width: 100%; }
+  #addBtn { width: 100%; }
+}
